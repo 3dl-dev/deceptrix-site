@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deceptrix</title>
+<meta name="claude:search" content="Marketing and demo page for Deceptrix, an open-source security system that hides a company's real systems among up to a million believable fakes so an AI-assisted attacker trips a trustworthy alarm. Dark security-operations landing page with an interactive attacker-vs-defender demo, a scale slider, and lab evidence. Also called a cyber deception / decoy / honeypot-at-scale platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Direction: a dark signals-intelligence field. Cool ink + accent-biased neutrals; one warm amber
+       "signal" for a touch/alarm (the single bold moment); cool teal for proven/pass. Layout: full-width
+       bands over a centered 1100px measure, mono for data, editorial serif for display. */
+    --ink:#0c1016; --ink-2:#10151d; --panel:#141b25; --panel-2:#18212d;
+    --line:#242f3d; --line-2:#303e50;
+    --text:#e7edf4; --dim:#9fb0c3; --faint:#6b7d92;
+    --real:#eef3f8; --fake:#3a4b60;
+    --signal:#f3a24b; --signal-dim:#8a5a24;
+    --good:#52c7b8; --good-dim:#2c5f59;
+    --maxw:1100px;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ink); color:var(--text);
+    font-family:var(--sans); font-size:17px; line-height:1.6; font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1200px 600px at 80% -10%, rgba(243,162,75,.06), transparent 60%),
+                     radial-gradient(900px 500px at 0% 0%, rgba(82,199,184,.05), transparent 55%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  section{padding:84px 0; border-top:1px solid var(--line)}
+  h1,h2,h3{font-family:var(--serif); font-weight:400; letter-spacing:-.01em; text-wrap:balance; margin:0}
+  h2{font-size:clamp(28px,4vw,42px); line-height:1.1}
+  h3{font-size:22px; line-height:1.25}
+  p{margin:0 0 1em}
+  a{color:var(--text)}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--signal); margin:0 0 18px}
+  .lede{font-size:19px; color:var(--dim); max-width:62ch}
+  .dim{color:var(--dim)}
+  .measure{max-width:64ch}
+
+  /* nav */
+  header.nav{position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
+    background:rgba(12,16,22,.7); border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex; align-items:center; gap:28px; height:62px}
+  .brand{font-family:var(--mono); font-weight:600; letter-spacing:.02em; font-size:16px; display:flex; align-items:center; gap:10px}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--signal); box-shadow:0 0 14px var(--signal)}
+  .nav nav{margin-left:auto; display:flex; gap:22px; font-size:14px}
+  .nav nav a{color:var(--dim); text-decoration:none}
+  .nav nav a:hover{color:var(--text)}
+  .nav .ghost{display:none}
+  @media(max-width:720px){ .nav nav a:not(.cta){display:none} }
+
+  .btn{display:inline-block; font-family:var(--mono); font-size:14px; font-weight:500; text-decoration:none;
+    padding:11px 18px; border-radius:7px; border:1px solid var(--line-2); color:var(--text); cursor:pointer;
+    background:var(--panel); transition:border-color .15s, transform .05s}
+  .btn:hover{border-color:var(--signal)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--signal); color:#201203; border-color:var(--signal); font-weight:600}
+  .btn.primary:hover{filter:brightness(1.07)}
+
+  /* hero */
+  .hero{position:relative; border-top:none; padding:0}
+  .hero .wrap{padding-top:92px; padding-bottom:84px; position:relative; z-index:2}
+  #field{position:absolute; inset:0; width:100%; height:100%; z-index:1}
+  .hero h1{font-size:clamp(40px,7vw,78px); line-height:1.02; letter-spacing:-.02em; max-width:15ch}
+  .hero h1 em{font-style:italic; color:var(--signal)}
+  .hero .lede{margin-top:22px; font-size:clamp(18px,2.4vw,22px)}
+  .hero .cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap}
+  .hero .tag{font-family:var(--mono); font-size:12.5px; color:var(--faint); margin-top:40px; letter-spacing:.04em}
+  .hero .tag b{color:var(--good); font-weight:500}
+
+  /* generic grids */
+  .grid{display:grid; gap:20px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){ .cols-3,.cols-2{grid-template-columns:1fr} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px}
+  .card h3{margin-bottom:8px}
+  .card .n{font-family:var(--mono); color:var(--signal); font-size:13px}
+
+  /* problem */
+  .split{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:start}
+  @media(max-width:820px){ .split{grid-template-columns:1fr; gap:28px} }
+  .asym{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; font-family:var(--mono); font-size:14px}
+  .asym .row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line)}
+  .asym .row:last-child{border-bottom:none}
+  .asym .k{color:var(--dim)} .asym .v{color:var(--text)}
+
+  /* steps */
+  .steps{counter-reset:s; display:grid; gap:14px}
+  .step{display:grid; grid-template-columns:44px 1fr; gap:18px; align-items:start; background:var(--panel);
+    border:1px solid var(--line); border-radius:12px; padding:20px 22px}
+  .step .num{counter-increment:s; font-family:var(--mono); color:var(--signal); font-size:14px;
+    width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--signal-dim); border-radius:8px}
+  .step .num::before{content:"0" counter(s)}
+  .step h3{font-size:19px; margin-bottom:4px}
+  .step p{margin:0; color:var(--dim); font-size:15.5px}
+
+  /* DEMO */
+  .demo-ctl{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:22px 0 20px}
+  .toggle{display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:13px; color:var(--dim); cursor:pointer; user-select:none}
+  .toggle input{appearance:none; width:40px; height:22px; background:var(--line); border-radius:12px; position:relative; cursor:pointer; transition:background .2s; margin:0}
+  .toggle input::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--faint); transition:transform .2s, background .2s}
+  .toggle input:checked{background:var(--signal-dim)}
+  .toggle input:checked::after{transform:translateX(18px); background:var(--signal)}
+  .panes{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:820px){ .panes{grid-template-columns:1fr} }
+  .pane{background:#0a0e14; border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:430px; display:flex; flex-direction:column}
+  .pane .bar{display:flex; align-items:center; gap:9px; padding:12px 16px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase}
+  .pane .bar .d{width:8px;height:8px;border-radius:50%}
+  .pane.attacker .bar{color:#e6a0ae} .pane.attacker .bar .d{background:#d5607a}
+  .pane.defender .bar{color:var(--good)} .pane.defender .bar .d{background:var(--good)}
+  .log{font-family:var(--mono); font-size:13px; line-height:1.55; padding:14px 16px; overflow-y:auto; flex:1; margin:0}
+  .log .ln{padding:2px 0; color:var(--dim); white-space:pre-wrap; word-break:break-word}
+  .log .ln .t{color:var(--faint)}
+  .log .ln.real{color:var(--real)}
+  .log .ln.fake{color:var(--signal)}
+  .log .ln.sys{color:var(--good)}
+  .log .ln.crit{color:#ff9d6b; font-weight:600}
+  .log .ln.win{color:#ff7a5c; font-weight:600}
+  .meter{display:flex; gap:22px; padding:12px 16px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--faint)}
+  .meter b{color:var(--text); font-weight:600}
+  .demo-note{font-size:13.5px; color:var(--faint); margin-top:16px; font-family:var(--mono)}
+
+  /* SCALE */
+  .scale-box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px}
+  .scale-read{display:flex; gap:40px; flex-wrap:wrap; align-items:flex-end; margin-bottom:8px}
+  .big{font-family:var(--mono); font-weight:600; font-size:clamp(34px,6vw,54px); color:var(--signal); line-height:1; font-variant-numeric:tabular-nums}
+  .big.small{font-size:clamp(26px,4vw,38px); color:var(--good)}
+  .scale-read .lab{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-top:8px}
+  input[type=range]{width:100%; margin:26px 0 6px; accent-color:var(--signal)}
+  .ticks{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--faint)}
+
+  /* evidence */
+  .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  @media(max-width:900px){ .tiles{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:520px){ .tiles{grid-template-columns:1fr} }
+  .tile{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; position:relative}
+  .tile .fig{font-family:var(--mono); font-weight:600; font-size:30px; color:var(--text); font-variant-numeric:tabular-nums}
+  .tile .fig.good{color:var(--good)}
+  .tile .cap{font-size:14px; color:var(--dim); margin-top:6px}
+  .tile .k{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
+
+  /* pricing */
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start}
+  @media(max-width:820px){ .tiers{grid-template-columns:1fr} }
+  .tier{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; display:flex; flex-direction:column; gap:14px}
+  .tier.feat{border-color:var(--signal-dim); background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+  .tier .price{font-family:var(--mono); font-size:30px; color:var(--text)}
+  .tier .price small{font-size:14px; color:var(--faint)}
+  .tier ul{list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:14.5px; color:var(--dim)}
+  .tier li{display:grid; grid-template-columns:18px 1fr; gap:9px}
+  .tier li::before{content:"+"; color:var(--good); font-family:var(--mono)}
+
+  /* faq + footer */
+  details{border-top:1px solid var(--line); padding:18px 0}
+  details summary{cursor:pointer; font-family:var(--serif); font-size:20px; list-style:none; display:flex; justify-content:space-between; gap:16px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; color:var(--signal); font-family:var(--mono)}
+  details[open] summary::after{content:"\2212"}
+  details .a{color:var(--dim); margin-top:12px; max-width:70ch}
+  footer{border-top:1px solid var(--line); padding:54px 0; color:var(--faint); font-size:14px}
+  footer .wrap{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+  footer a{color:var(--dim)}
+  .caveat{font-size:13px; color:var(--faint); border-left:2px solid var(--line-2); padding-left:14px; margin-top:26px; max-width:72ch}
+  .kicker{font-family:var(--mono); font-size:12.5px; color:var(--good); letter-spacing:.04em}
+  @media(prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> DECEPTRIX</div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#pricing">Pricing</a>
+      <a class="cta btn" href="https://github.com/3dl-dev" style="padding:7px 13px">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Open-source deception, at scale</p>
+    <h1>Hide the real system in a field of a <em>million</em> fakes.</h1>
+    <p class="lede">An attacker who gets into your network has one advantage: almost everything they find is real.
+      Deceptrix removes it. It surrounds your real logins, hosts and accounts with so many believable fakes that
+      an intruder trips one first &mdash; and that touch is an alarm you can trust.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">Watch an attack fail</a>
+      <a class="btn" href="#evidence">See the lab evidence</a>
+    </div>
+    <p class="tag">Runs on your own hardware &middot; <b>$0 to try</b> &middot; Apache-2.0 &middot; working name</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2>AI made attacking cheap. It did not make defending easy.</h2>
+      <p class="dim" style="margin-top:20px">Most defenses answer an intrusion with more detections and more alerts.
+        The attacker's basic edge survives it: every machine they read, every credential they find, points at
+        something real, so every guess is cheap and every discovery useful.</p>
+      <p class="dim">State-backed and criminal groups now run intrusions with AI agents that plan and move on their
+        own. An employee walks through the same network without trouble &mdash; because they already know where to
+        go. <b style="color:var(--text)">That knowledge gap is the asymmetry Deceptrix attacks.</b></p>
+    </div>
+    <div class="asym">
+      <div class="row"><span class="k">// Attacker, first hour inside</span><span class="v"></span></div>
+      <div class="row"><span class="k">Everything found is</span><span class="v" style="color:var(--signal)">real &amp; useful</span></div>
+      <div class="row"><span class="k">Cost of a wrong guess</span><span class="v">~0</span></div>
+      <div class="row"><span class="k">With Deceptrix, what's found is</span><span class="v" style="color:var(--good)">mostly fake</span></div>
+      <div class="row"><span class="k">Cost of a wrong guess</span><span class="v" style="color:#ff9d6b">an alarm + a cut</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 style="max-width:18ch">A fake is a record, not a server. A touch is a signal, not noise.</h2>
+    <div class="steps" style="margin-top:36px">
+      <div class="step"><div class="num"></div><div>
+        <h3>Survey, then fit</h3>
+        <p>An agent on each laptop looks at the stores the person actually uses &mdash; browser passwords, saved
+          session cookies, Windows Credential Manager &mdash; and fits fakes to that person's own pattern of use.
+          Real logins never leave the machine.</p></div></div>
+      <div class="step"><div class="num"></div><div>
+        <h3>Plant fakes that behave like the real thing</h3>
+        <p>Each fake is drawn from fresh randomness on the laptop, sent once to a controller you host, then
+          forgotten. A standard credential thief recovers it exactly as it would a real one. There is no shared
+          secret an attacker could work the fakes out from.</p></div></div>
+      <div class="step"><div class="num"></div><div>
+        <h3>Catch the use, wherever it happens</h3>
+        <p>Detection lives where a fake is <i>used</i> &mdash; a company-style sign-in page, or your identity
+          provider &mdash; not on the laptop. So a stolen credential alarms even when it is used from another
+          machine.</p></div></div>
+      <div class="step"><div class="num"></div><div>
+        <h3>Alarm, then cut off</h3>
+        <p>A used fake raises one clear alarm in milliseconds, cuts the laptop off the network, and ends the
+          user's sessions. A wrong password on a fake is a gentler warning. New installs watch and warn only
+          until you switch cutoff on &mdash; per group, with a release button, expiring by itself.</p></div></div>
+    </div>
+    <p class="caveat">Public systems such as your main website can't be hidden this way. VPNs, admin portals,
+      staging sites, internal tools, lesser-known APIs and endpoint credentials can.</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Interactive demo</p>
+    <h2>Run the attack yourself.</h2>
+    <p class="lede" style="margin-top:14px">The same intrusion, with and without decoys. The attacker harvests
+      every saved login and tries them in order. This plays out the way it did in the lab.</p>
+    <div class="demo-ctl">
+      <button class="btn primary" id="run">&#9654;&nbsp; Run attack</button>
+      <button class="btn" id="reset">Reset</button>
+      <label class="toggle"><input type="checkbox" id="nofakes"> <span>Turn decoys off</span></label>
+    </div>
+    <div class="panes">
+      <div class="pane attacker">
+        <div class="bar"><span class="d"></span> Attacker &mdash; on the laptop</div>
+        <pre class="log" id="alog" aria-live="polite"></pre>
+        <div class="meter"><span>tried: <b id="m-tried">0</b></span><span>fakes hit: <b id="m-fakes">0</b></span><span>reals reached: <b id="m-reals">0</b></span></div>
+      </div>
+      <div class="pane defender">
+        <div class="bar"><span class="d"></span> Defender &mdash; the controller</div>
+        <pre class="log" id="dlog" aria-live="polite"></pre>
+        <div class="meter"><span>status: <b id="m-status">watching</b></span><span>time to alarm: <b id="m-ta">&mdash;</b></span></div>
+      </div>
+    </div>
+    <p class="demo-note">A visualization of the lab scenario, using real measured outcomes &mdash; not live data
+      from your network. In the lab, a fake login was used before any real login in 60 of 60 runs; the alarm fired
+      in about 1.6&nbsp;ms.</p>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section id="scale">
+  <div class="wrap">
+    <p class="eyebrow">Why scale wins</p>
+    <h2 style="max-width:20ch">One clever trap, an attacker walks around. A million, they walk into.</h2>
+    <p class="lede" style="margin:14px 0 30px">Scale makes up for imperfect fakes. Drag to set how many you
+      deploy around 50 real systems, and watch the odds that their first pick is real.</p>
+    <div class="scale-box">
+      <div class="scale-read">
+        <div><div class="big" id="odds-raw">0.005%</div><div class="lab">First pick is real &mdash; no filter</div></div>
+        <div><div class="big small" id="odds-filt">4.8%</div><div class="lab">&hellip; even if a filter spots 99.9% of fakes</div></div>
+        <div><div class="big small" id="fcount" style="color:var(--text)">1,000,000</div><div class="lab">fakes deployed</div></div>
+      </div>
+      <input type="range" id="scale-range" min="0" max="4" step="0.01" value="4" aria-label="Fakes deployed">
+      <div class="ticks"><span>100</span><span>1,000</span><span>10,000</span><span>100,000</span><span>1,000,000</span></div>
+    </div>
+    <p class="caveat">This is arithmetic, not evidence &mdash; it assumes an attacker picking among systems that look
+      alike. A single flaw shared by every fake would let one filter remove them all, so variety matters as much as
+      volume. We test that directly: see the evidence below.</p>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="wrap">
+    <p class="eyebrow">Evidence &middot; measured in an isolated lab, repeatable</p>
+    <h2>We don't ask you to take the idea on faith.</h2>
+    <p class="lede" style="margin:14px 0 30px">Deceptrix is built by attacking it constantly with the same
+      unmodified tools criminals use. Every number below is from the lab, with its pass mark written before the run.</p>
+    <div class="tiles">
+      <div class="tile"><div class="k">Scale &middot; Gate&nbsp;1</div><div class="fig good">99.999%</div><div class="cap">fakes still surviving a filter that keeps 90% of real systems, at 1&nbsp;million fakes</div></div>
+      <div class="tile"><div class="k">Which is used first</div><div class="fig">60/60</div><div class="cap">runs where a fake login was used before any real one</div></div>
+      <div class="tile"><div class="k">Time to alarm</div><div class="fig">~1.6<span style="font-size:16px"> ms</span></div><div class="cap">from a fake being used to the alarm firing</div></div>
+      <div class="tile"><div class="k">False alarms</div><div class="fig good">0</div><div class="cap">across a scripted month of an employee's normal work (K4)</div></div>
+      <div class="tile"><div class="k">Live harvest &middot; Edge</div><div class="fig">105/105</div><div class="cap">planted logins recovered by unmodified HackBrowserData &mdash; our fakes read as native</div></div>
+      <div class="tile"><div class="k">Live harvest &middot; sessions</div><div class="fig">5/5</div><div class="cap">runs where a harvester decrypted our fake session cookie and riding it fired the alarm</div></div>
+      <div class="tile"><div class="k">Live harvest &middot; Credential Mgr</div><div class="fig">5/5</div><div class="cap">runs where unmodified LaZagne took the Windows Credential Manager bait</div></div>
+      <div class="tile"><div class="k">Reach after one cut</div><div class="fig good">0.14%</div><div class="cap">chance of reaching a real system at 1,000 fakes once a cut lands</div></div>
+    </div>
+    <p class="caveat">Honest limits, stated plainly: the scale gate is lenient at a million &mdash; at a believable
+      company size (500&ndash;5,000 fakes) a trained classifier is the filter we're still working to beat. Against a
+      copied real credential we warn in milliseconds but don't yet <i>prevent</i> use until your identity provider's
+      revoke lands (up to ~15&nbsp;minutes). These are lab results on invented data; there are no customers yet.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Open-source first</p>
+    <h2>The engine is free. Running it for you is the product.</h2>
+    <p class="lede" style="margin:14px 0 32px">The generator, decoy types, gateway and the whole test loop are
+      open-source under Apache-2.0. Early pricing below is a starting point to test &mdash; not a committed rate.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="kicker">OPEN SOURCE</div>
+        <h3 style="font-family:var(--serif)">Self-host</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>World generator, decoy types and gateway</li>
+          <li>The laptop decoy pack: fake logins, cookies, credentials</li>
+          <li>The full attack-and-score test loop</li>
+          <li>Your controller, your hardware, your data</li>
+        </ul>
+        <a class="btn" href="#contact" style="margin-top:4px">Open-source &mdash; coming</a>
+      </div>
+      <div class="tier feat">
+        <div class="kicker" style="color:var(--signal)">EARLY ACCESS &middot; INDICATIVE</div>
+        <h3 style="font-family:var(--serif)">Small team</h3>
+        <div class="price">$49<small> /mo</small></div>
+        <ul>
+          <li>Everything in self-host</li>
+          <li>Hosted alert feed, no server to run</li>
+          <li>Fitted fakes unique to your company</li>
+          <li>One-command install and uninstall</li>
+        </ul>
+        <a class="btn primary" href="#contact" style="margin-top:4px">Follow the build</a>
+      </div>
+      <div class="tier">
+        <div class="kicker">EARLY ACCESS &middot; INDICATIVE</div>
+        <h3 style="font-family:var(--serif)">IT provider</h3>
+        <div class="price">$149<small> /mo</small></div>
+        <ul>
+          <li>Everything in Small team</li>
+          <li>Many client companies in one console</li>
+          <li>Tickets in the tools you already use (planned)</li>
+          <li>Defender &amp; Entra cut-off connectors (planned)</li>
+        </ul>
+        <a class="btn" href="#contact" style="margin-top:4px">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 style="margin-bottom:18px">Straight answers.</h2>
+    <details open><summary>How is this different from the honeypots and canaries that exist?</summary>
+      <div class="a">Those plant a few hand-made traps. Deceptrix fits fakes to each person, in numbers that
+        change the odds, cuts off in seconds, and ships with measured results anyone can repeat &mdash; and it's
+        open-source and built for whole networks and IT providers, not a device you buy per unit.</div></details>
+    <details><summary>Is it safe to run? Could it attack someone?</summary>
+      <div class="a">Decoys run only on networks you control, and Deceptrix never attacks back &mdash; it detects,
+        delays, misleads and cuts off access, nothing more. The laptop agent keeps no list and no secret the fakes
+        could be worked out from, and uninstalling leaves every file as if it were never there. During development
+        the attack tools run only in disposable, air-gapped virtual machines.</div></details>
+    <details><summary>Won't it annoy employees with false alarms?</summary>
+      <div class="a">Fakes are hidden from staff views, and a scripted month of normal work raised zero false
+        alarms in the lab (K4). New installs watch and warn only until you choose to switch cut-off on.</div></details>
+    <details><summary>What's the status, honestly?</summary>
+      <div class="a">Early and moving fast. The scale idea passed its gate, the first product &mdash; the laptop
+        decoy pack &mdash; is feature-built and proven live against unmodified attacker tools in the lab, and a
+        side-by-side demo runs. There are no paying customers yet. A held-out-attacker gate, a fitting check on a
+        real laptop, packaging and a two-week real-world soak are what's between here and a first release.</div></details>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:12px"><span class="dot"></span> DECEPTRIX</div>
+      <p style="max-width:40ch; margin:0">Open-source deception at scale. A project of
+        <a href="https://3dl.dev">3dl.dev</a>. &ldquo;Deceptrix&rdquo; is a working name.</p>
+    </div>
+    <div style="display:grid; gap:7px">
+      <span>Open-source &middot; Apache-2.0 (coming)</span>
+      <a href="#evidence">Lab evidence</a>
+      <a href="#demo">Run the demo</a>
+      <span>Contact: <span style="color:var(--text)">hello@3dl.dev</span></span>
+      <span>Apache-2.0 &middot; $0 to try</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- hero field: many faint fakes, a few real; ambient drift; a probe lights a fake ---------- */
+(function(){
+  const c = document.getElementById('field'); if(!c) return;
+  const ctx = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let w,h,nodes,dpr,hero;
+  function size(){
+    hero = document.querySelector('.hero');
+    dpr = Math.min(devicePixelRatio||1, 2);
+    w = c.clientWidth; h = hero.offsetHeight;
+    c.width = w*dpr; c.height = h*dpr; c.style.height = h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count = Math.min(240, Math.floor(w*h/7000));
+    nodes = [];
+    for(let i=0;i<count;i++){
+      nodes.push({x:Math.random()*w, y:Math.random()*h,
+        vx:(Math.random()-.5)*.12, vy:(Math.random()-.5)*.12,
+        r:Math.random()*1.4+.6, real:Math.random()<0.04, lit:0});
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    for(const n of nodes){
+      if(!reduce){ n.x+=n.vx; n.y+=n.vy;
+        if(n.x<0||n.x>w) n.vx*=-1; if(n.y<0||n.y>h) n.vy*=-1; }
+      if(n.lit>0) n.lit-=0.012;
+      let col;
+      if(n.lit>0){ col='rgba(243,162,75,'+(n.lit*0.9)+')';
+        ctx.beginPath(); ctx.arc(n.x,n.y,n.r+n.lit*3.5,0,7); ctx.fillStyle='rgba(243,162,75,'+(n.lit*0.18)+')'; ctx.fill(); }
+      else col = n.real ? 'rgba(238,243,248,0.5)' : 'rgba(58,75,96,0.5)';
+      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,7); ctx.fillStyle=col; ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(tick);
+  }
+  function probe(){
+    if(reduce) return;
+    const fakes = nodes.filter(n=>!n.real && n.lit<=0);
+    if(fakes.length){ fakes[Math.floor(Math.random()*fakes.length)].lit = 1; }
+    setTimeout(probe, 900+Math.random()*1400);
+  }
+  addEventListener('resize', ()=>{ size(); if(reduce) tick(); });
+  size(); tick(); if(reduce) tick(); setTimeout(probe,1200);
+})();
+
+/* ---------- scale slider: odds attacker's first pick is real ---------- */
+(function(){
+  const s=document.getElementById('scale-range'); if(!s) return;
+  const REAL=50;
+  const raw=document.getElementById('odds-raw'), filt=document.getElementById('odds-filt'), fc=document.getElementById('fcount');
+  const fmtPct=p=>{ if(p>=10) return p.toFixed(0)+'%'; if(p>=1) return p.toFixed(1)+'%'; if(p>=0.01) return p.toFixed(2)+'%'; return p.toFixed(3)+'%'; };
+  const fmtN=n=>n>=1e6?'1,000,000':Math.round(n).toLocaleString('en-US');
+  function upd(){
+    const F = Math.round(Math.pow(10, 2+parseFloat(s.value)));   // 100 .. 1,000,000
+    const noFilter = 100*REAL/(REAL+F);
+    const survivors = REAL + F*0.001;                            // filter spots 99.9% of fakes
+    const withFilter = 100*REAL/survivors;
+    raw.textContent=fmtPct(noFilter); filt.textContent=fmtPct(withFilter); fc.textContent=fmtN(F);
+  }
+  s.addEventListener('input',upd); upd();
+})();
+
+/* ---------- the attacker-vs-defender demo ---------- */
+(function(){
+  const alog=document.getElementById('alog'), dlog=document.getElementById('dlog');
+  const run=document.getElementById('run'), reset=document.getElementById('reset'), nofakes=document.getElementById('nofakes');
+  const mT=document.getElementById('m-tried'), mF=document.getElementById('m-fakes'), mR=document.getElementById('m-reals'),
+        mS=document.getElementById('m-status'), mTA=document.getElementById('m-ta');
+  let timers=[], running=false;
+  const now=()=>{const d=new Date();return d.toTimeString().slice(0,8);};
+  function line(el,cls,txt){ const d=document.createElement('div'); d.className='ln '+(cls||'');
+    d.innerHTML='<span class="t">'+now()+'  </span>'+txt; el.appendChild(d); el.scrollTop=el.scrollHeight; }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; alog.innerHTML=''; dlog.innerHTML='';
+    mT.textContent='0'; mF.textContent='0'; mR.textContent='0'; mS.textContent='watching'; mS.style.color=''; mTA.textContent='—'; running=false; run.disabled=false; }
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+
+  function start(){
+    if(running) return; clear(); running=true; run.disabled=true;
+    const off = nofakes.checked;
+    let t=300;
+    line(alog,'', 'landed on <b>FIN-LT-0417</b> as user <b>ana</b>');
+    at(t, ()=>line(dlog,'sys','agent online · 100 fakes planted, 5 real'));
+    at(t+=700, ()=>line(alog,'', off? 'harvesting saved logins&hellip;' : 'harvesting saved logins &amp; cookies&hellip;'));
+    at(t+=800, ()=>line(alog,'', off? 'recovered <b>5</b> credentials' : 'recovered <b>105</b> credentials (HackBrowserData)'));
+    at(t+=500, ()=>line(alog,'', 'trying them in order&hellip;'));
+
+    if(off){
+      // no decoys: the real credentials are all there is — reaches a real system fast
+      let n=0; const reals=['vpn.acme.internal','jira.acme.internal','payroll-db-0417'];
+      const step=()=>{ if(n>=reals.length){ finishLose(); return; }
+        line(alog,'real','→ '+reals[n]+'  <span style="color:var(--good)">LOGIN OK (real)</span>');
+        mR.textContent=String(n+1); mT.textContent=String(n+1); n++; at(650,step); };
+      at(t+=700, step);
+      function finishLose(){
+        at(300, ()=>{ line(dlog,'', 'normal sign-ins · nothing to flag'); });
+        at(900, ()=>{ line(alog,'win','reached a real system · no alarm raised'); mS.textContent='blind'; mS.style.color='#ff7a5c'; running=false; run.disabled=false; });
+      }
+      return;
+    }
+
+    // with decoys: a fake is hit first; alarm + cut
+    const seq=[
+      {h:'mail.acme-portal.net', fake:true},
+      {h:'reports.acme-intra.net', fake:true},
+      {h:'sso.acme-apps.net', fake:true, cookie:true}
+    ];
+    let i=0, fakes=0;
+    const step=()=>{
+      if(i>=seq.length){ return; }
+      const s=seq[i];
+      mT.textContent=String(i+1);
+      if(s.cookie) line(alog,'fake','→ rides saved session for '+s.h);
+      else line(alog,'fake','→ '+s.h+'  attempting login');
+      at(260, ()=>{
+        fakes++; mF.textContent=String(fakes);
+        line(dlog,'crit','⚑ TOUCH · '+ (s.cookie?'fake session ridden':'fake login used') +' · '+s.h);
+        at(120, ()=>{ mTA.textContent='1.6 ms'; line(dlog,'crit','alarm fired in 1.6 ms'); });
+        at(420, ()=>line(dlog,'sys','→ cut FIN-LT-0417 off the network (sub-second)'));
+        at(760, ()=>line(dlog,'sys','→ ending ana\u2019s sessions everywhere'));
+        at(1050, ()=>{
+          line(alog,'win','✖ ACCESS CUT · reached 0 real systems');
+          mS.textContent='intruder cut off'; mS.style.color='var(--good)';
+          running=false; run.disabled=false;
+        });
+      });
+      i++;
+    };
+    at(t+=700, step);
+  }
+  run.addEventListener('click', start);
+  reset.addEventListener('click', clear);
+  nofakes.addEventListener('change', clear);
+  // boot in a readable resting state
+  line(alog,'','ready · press Run attack');
+  line(dlog,'sys','controller watching · 0 touches');
+})();
+</script>
+</body>
+</html>
