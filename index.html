@@ -153,7 +153,8 @@
 
   /* pricing */
   .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start}
-  @media(max-width:820px){ .tiers{grid-template-columns:1fr} }
+  .tiers.two{grid-template-columns:1fr 1fr}
+  @media(max-width:820px){ .tiers,.tiers.two{grid-template-columns:1fr} }
   .tier{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; display:flex; flex-direction:column; gap:14px}
   .tier.feat{border-color:var(--signal-dim); background:linear-gradient(180deg,var(--panel-2),var(--panel))}
   .tier .price{font-family:var(--mono); font-size:30px; color:var(--text)}
@@ -186,7 +187,7 @@
       <a href="#how">How it works</a>
       <a href="#demo">Demo</a>
       <a href="#evidence">Evidence</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing">Get it</a>
       <a class="cta btn" href="https://github.com/3dl-dev" style="padding:7px 13px">GitHub</a>
     </nav>
   </div>
@@ -343,48 +344,42 @@
 <!-- PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <p class="eyebrow">Open-source first</p>
-    <h2>The engine is free. Running it for you is the product.</h2>
-    <p class="lede" style="margin:14px 0 32px">The generator, decoy types, gateway and the whole test loop are
-      open-source under Apache-2.0. Early pricing below is a starting point to test &mdash; not a committed rate.</p>
-    <div class="tiers">
+    <p class="eyebrow">Open-source &middot; run by your AI</p>
+    <h2 style="max-width:20ch">Free to run. And built to be run by the AI you already operate with.</h2>
+    <p class="lede" style="margin:14px 0 32px">The whole engine &mdash; generator, decoy types, agent, controller,
+      gateway and the test loop &mdash; is open-source under Apache-2.0. It ships as a skill your AI assistant loads,
+      so there's no console to learn: point it at a machine and it does the survey, fit, plant and cut-off. Works
+      with Claude and with a local model, so nothing has to leave your network.</p>
+    <div class="tiers two">
       <div class="tier">
-        <div class="kicker">OPEN SOURCE</div>
+        <div class="kicker">OPEN SOURCE &middot; APACHE-2.0</div>
         <h3 style="font-family:var(--serif)">Self-host</h3>
         <div class="price">$0</div>
         <ul>
           <li>World generator, decoy types and gateway</li>
           <li>The laptop decoy pack: fake logins, cookies, credentials</li>
+          <li>The controller and automatic cut-off</li>
           <li>The full attack-and-score test loop</li>
           <li>Your controller, your hardware, your data</li>
         </ul>
-        <a class="btn" href="#contact" style="margin-top:4px">Open-source &mdash; coming</a>
+        <a class="btn" href="https://github.com/3dl-dev" style="margin-top:4px">Open-source &mdash; shipping soon</a>
       </div>
       <div class="tier feat">
-        <div class="kicker" style="color:var(--signal)">EARLY ACCESS &middot; INDICATIVE</div>
-        <h3 style="font-family:var(--serif)">Small team</h3>
-        <div class="price">$49<small> /mo</small></div>
+        <div class="kicker" style="color:var(--signal)">DISTRIBUTION</div>
+        <h3 style="font-family:var(--serif)">Runs as a skill</h3>
+        <div class="price" style="font-size:22px; color:var(--dim)">Claude &middot; local model</div>
         <ul>
-          <li>Everything in self-host</li>
-          <li>Hosted alert feed, no server to run</li>
-          <li>Fitted fakes unique to your company</li>
-          <li>One-command install and uninstall</li>
+          <li>Installs as a skill your AI operator loads</li>
+          <li>The AI runs survey &rarr; fit &rarr; plant &rarr; cut-off</li>
+          <li>One recipe brings it up and self-tests it</li>
+          <li>Runs against a local model &mdash; no data leaves the network</li>
+          <li>Clean uninstall: leaves the machine as it was</li>
         </ul>
         <a class="btn primary" href="#contact" style="margin-top:4px">Follow the build</a>
       </div>
-      <div class="tier">
-        <div class="kicker">EARLY ACCESS &middot; INDICATIVE</div>
-        <h3 style="font-family:var(--serif)">IT provider</h3>
-        <div class="price">$149<small> /mo</small></div>
-        <ul>
-          <li>Everything in Small team</li>
-          <li>Many client companies in one console</li>
-          <li>Tickets in the tools you already use (planned)</li>
-          <li>Defender &amp; Entra cut-off connectors (planned)</li>
-        </ul>
-        <a class="btn" href="#contact" style="margin-top:4px">Talk to us</a>
-      </div>
     </div>
+    <p class="caveat">Hosted alerts and multi-company management may come later, once the deployment model is proven
+      in the open. For now it's yours to run &mdash; and if others adopt it, all the better.</p>
   </div>
 </section>
 
@@ -396,7 +391,7 @@
     <details open><summary>How is this different from the honeypots and canaries that exist?</summary>
       <div class="a">Those plant a few hand-made traps. Deceptrix fits fakes to each person, in numbers that
         change the odds, cuts off in seconds, and ships with measured results anyone can repeat &mdash; and it's
-        open-source and built for whole networks and IT providers, not a device you buy per unit.</div></details>
+        open-source and built for whole networks, installed and run by your own AI, not a device you buy per unit.</div></details>
     <details><summary>Is it safe to run? Could it attack someone?</summary>
       <div class="a">Decoys run only on networks you control, and Deceptrix never attacks back &mdash; it detects,
         delays, misleads and cuts off access, nothing more. The laptop agent keeps no list and no secret the fakes
@@ -405,6 +400,10 @@
     <details><summary>Won't it annoy employees with false alarms?</summary>
       <div class="a">Fakes are hidden from staff views, and a scripted month of normal work raised zero false
         alarms in the lab (K4). New installs watch and warn only until you choose to switch cut-off on.</div></details>
+    <details><summary>Which AI do I need to run it?</summary>
+      <div class="a">It installs as a skill and is built to be operated by an AI assistant &mdash; Claude, or a local
+        model you run yourself. A local model keeps every survey and decision inside your network. You can also run
+        the steps by hand; the skill just automates them.</div></details>
     <details><summary>What's the status, honestly?</summary>
       <div class="a">Early and moving fast. The scale idea passed its gate, the first product &mdash; the laptop
         decoy pack &mdash; is feature-built and proven live against unmodified attacker tools in the lab, and a
