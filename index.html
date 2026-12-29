@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deceptrix</title>
-<meta name="claude:search" content="Marketing and demo page for Deceptrix, an open-source security system that hides a company's real systems among up to a million believable fakes so an AI-assisted attacker trips a trustworthy alarm. Dark security-operations landing page with an interactive attacker-vs-defender demo, a scale slider, and lab evidence. Also called a cyber deception / decoy / honeypot-at-scale platform.">
+<meta name="claude:search" content="Marketing and demo page for Deceptrix, an open-source security system that hides a company's real systems among up to a million believable fakes so an AI-assisted attacker trips a trustworthy alarm. Dark security-operations landing page with a side-by-side attack demo (with and without decoys), a scale slider, and lab evidence. Also called a cyber deception / decoy / honeypot-at-scale platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -106,31 +106,38 @@
   .step h3{font-size:19px; margin-bottom:4px}
   .step p{margin:0; color:var(--dim); font-size:15.5px}
 
-  /* DEMO */
-  .demo-ctl{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:22px 0 20px}
-  .toggle{display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:13px; color:var(--dim); cursor:pointer; user-select:none}
-  .toggle input{appearance:none; width:40px; height:22px; background:var(--line); border-radius:12px; position:relative; cursor:pointer; transition:background .2s; margin:0}
-  .toggle input::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--faint); transition:transform .2s, background .2s}
-  .toggle input:checked{background:var(--signal-dim)}
-  .toggle input:checked::after{transform:translateX(18px); background:var(--signal)}
-  .panes{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-  @media(max-width:820px){ .panes{grid-template-columns:1fr} }
-  .pane{background:#0a0e14; border:1px solid var(--line); border-radius:12px; overflow:hidden; min-height:430px; display:flex; flex-direction:column}
-  .pane .bar{display:flex; align-items:center; gap:9px; padding:12px 16px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase}
-  .pane .bar .d{width:8px;height:8px;border-radius:50%}
-  .pane.attacker .bar{color:#e6a0ae} .pane.attacker .bar .d{background:#d5607a}
-  .pane.defender .bar{color:var(--good)} .pane.defender .bar .d{background:var(--good)}
-  .log{font-family:var(--mono); font-size:13px; line-height:1.55; padding:14px 16px; overflow-y:auto; flex:1; margin:0}
-  .log .ln{padding:2px 0; color:var(--dim); white-space:pre-wrap; word-break:break-word}
-  .log .ln .t{color:var(--faint)}
-  .log .ln.real{color:var(--real)}
-  .log .ln.fake{color:var(--signal)}
-  .log .ln.sys{color:var(--good)}
-  .log .ln.crit{color:#ff9d6b; font-weight:600}
-  .log .ln.win{color:#ff7a5c; font-weight:600}
-  .meter{display:flex; gap:22px; padding:12px 16px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--faint)}
-  .meter b{color:var(--text); font-weight:600}
-  .demo-note{font-size:13.5px; color:var(--faint); margin-top:16px; font-family:var(--mono)}
+  /* DEMO: side-by-side arms, numbers table, honesty panel */
+  .arms{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0}
+  @media(max-width:760px){ .arms{grid-template-columns:1fr} }
+  .arm{background:var(--panel); border:1px solid var(--line); border-left-width:3px; border-radius:12px; padding:20px 22px}
+  .arm.lose{border-left-color:#ff7a5c}
+  .arm.win{border-left-color:var(--good)}
+  .arm .k{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:9px}
+  .arm h3{font-family:var(--serif); font-weight:500; font-size:19px; margin:0 0 9px; line-height:1.25}
+  .arm .meaning{font-size:14.5px; color:var(--dim); margin:0 0 16px; line-height:1.5}
+  .arm .meaning .alarm{color:var(--signal)}            /* the single warm moment: the alarm */
+  .arm .armfig{font-family:var(--mono); display:flex; align-items:baseline; gap:10px; font-size:12.5px; color:var(--faint); font-variant-numeric:tabular-nums}
+  .arm .armfig .big{font-size:26px; font-weight:600}
+  .arm.lose .armfig .big{color:#ff7a5c}
+  .arm.win .armfig .big{color:var(--good)}
+  .arm .verdict{margin-top:14px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600}
+  .arm.lose .verdict{color:#ff7a5c}
+  .arm.win .verdict{color:var(--good)}
+  .ride{margin:28px 0 6px; padding-top:24px; border-top:1px solid var(--line)}
+  .ride .ridelede{font-size:16px; color:var(--text); max-width:72ch; margin:0}
+  .numbers{width:100%; border-collapse:collapse; margin:26px 0 6px; font-family:var(--mono); font-size:13.5px}
+  .numbers th,.numbers td{text-align:right; padding:11px 14px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
+  .numbers th{color:var(--faint); font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase}
+  .numbers td:first-child,.numbers th:first-child{text-align:left; color:var(--text)}
+  .numbers .r-lose{color:#ff7a5c} .numbers .r-win{color:var(--good)}
+  .notes{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:20px 0 0; font-size:14px; color:var(--dim); line-height:1.5}
+  @media(max-width:760px){ .notes{grid-template-columns:1fr} }
+  .notes b{color:var(--good); font-weight:600}
+  .honesty{background:var(--ink-2); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:22px 0 0}
+  .honesty .k{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:11px}
+  .honesty p{margin:0 0 8px; font-size:14px; color:var(--dim); line-height:1.5}
+  .honesty p:last-child{margin-bottom:0}
+  .demo-note{font-size:13.5px; color:var(--faint); margin-top:18px; font-family:var(--mono); line-height:1.5}
 
   /* SCALE */
   .scale-box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px}
@@ -267,30 +274,72 @@
 <!-- DEMO -->
 <section id="demo">
   <div class="wrap">
-    <p class="eyebrow">Interactive demo</p>
-    <h2>Run the attack yourself.</h2>
-    <p class="lede" style="margin-top:14px">The same intrusion, with and without decoys. The attacker harvests
-      every saved login and tries them in order. This plays out the way it did in the lab.</p>
-    <div class="demo-ctl">
-      <button class="btn primary" id="run">&#9654;&nbsp; Run attack</button>
-      <button class="btn" id="reset">Reset</button>
-      <label class="toggle"><input type="checkbox" id="nofakes"> <span>Turn decoys off</span></label>
-    </div>
-    <div class="panes">
-      <div class="pane attacker">
-        <div class="bar"><span class="d"></span> Attacker &middot; on the laptop</div>
-        <pre class="log" id="alog" aria-live="polite"></pre>
-        <div class="meter"><span>tried: <b id="m-tried">0</b></span><span>fakes hit: <b id="m-fakes">0</b></span><span>reals reached: <b id="m-reals">0</b></span></div>
+    <p class="eyebrow">The demo &middot; in-process simulation, 20 runs</p>
+    <h2 style="max-width:24ch">Steal the logins and sign in. With decoys, you don't get far.</h2>
+    <p class="lede" style="margin:14px 0 4px">A scripted harvester takes every saved login off the laptop and tries them, 20 runs,
+      against 100 decoys salted among 5 real logins. No human, no evasion. Here is how each run ends.</p>
+
+    <div class="arms">
+      <div class="arm lose">
+        <div class="k">Today &middot; no decoys</div>
+        <h3>The laptop as it ships now</h3>
+        <p class="meaning">The thief steals the saved logins and signs in. Nothing is watching, so the real account falls every time.</p>
+        <div class="armfig"><span class="big">20/20</span> runs reached the real file</div>
+        <div class="verdict">attacker wins</div>
       </div>
-      <div class="pane defender">
-        <div class="bar"><span class="d"></span> Defender &middot; the controller</div>
-        <pre class="log" id="dlog" aria-live="polite"></pre>
-        <div class="meter"><span>status: <b id="m-status">watching</b></span><span>time to alarm: <b id="m-ta">&mdash;</b></span></div>
+      <div class="arm win">
+        <div class="k">With the decoy pack &middot; stolen password</div>
+        <h3>The same attack, 100 fakes in the way</h3>
+        <p class="meaning">The first fake tried <span class="alarm">trips the alarm</span> and cuts access. Breach odds are about 1 in 101.</p>
+        <div class="armfig"><span class="big">20/20</span> runs caught &middot; 0 reached</div>
+        <div class="verdict">cut off</div>
       </div>
     </div>
-    <p class="demo-note">A visualization of the lab scenario, built from real measured outcomes. It is not live data from your
-      network. In the lab, a fake login was used before any real login in 60 of 60 runs; the alarm fired
-      in about 1.6&nbsp;ms.</p>
+
+    <div class="ride">
+      <p class="ridelede">A cleverer thief rides the session that's already signed in, instead of a password. That's the gap version&nbsp;1 closes.</p>
+      <div class="arms">
+        <div class="arm lose">
+          <div class="k">Stolen live session &middot; no fake cookies</div>
+          <h3>Riding the real session</h3>
+          <p class="meaning">Riding the real signed-in session reaches the file and trips nothing.</p>
+          <div class="armfig"><span class="big">20/20</span> runs reached the file</div>
+          <div class="verdict">attacker wins</div>
+        </div>
+        <div class="arm win">
+          <div class="k">Stolen live session &middot; fake session cookies (v1)</div>
+          <h3>Riding a planted fake session</h3>
+          <p class="meaning">Riding a fake session cookie <span class="alarm">lights the alarm</span> and cuts the account everywhere.</p>
+          <div class="armfig"><span class="big">19/20</span> runs caught &middot; 95%</div>
+          <div class="verdict">cut off</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="numbers">
+      <thead><tr><th>Scenario</th><th>Reached a real system</th><th>Caught</th></tr></thead>
+      <tbody>
+        <tr><td>No decoys</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
+        <tr><td>Decoy pack &middot; password</td><td class="r-win">0/20</td><td class="r-win">20/20</td></tr>
+        <tr><td>Session ride &middot; undefended</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
+        <tr><td>Session ride &middot; v1</td><td class="r-win">1/20</td><td class="r-win">19/20</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notes">
+      <div><b>The real employee</b> signs in and opens her file: 0 decoys touched, 0 cuts. The fakes are invisible to the person who belongs here.</div>
+      <div><b>Pull the plug</b> and boot again: the cut on the laptop and the user is still in force. A reboot is not an escape.</div>
+    </div>
+
+    <div class="honesty">
+      <div class="k">Honest limits</div>
+      <p>Attacker: a scripted harvester that steals the saved logins and tries each one. No human, no evasion.</p>
+      <p>This is an in-process simulation, not a real Microsoft, Google or AWS sign-in, and not a human attacker.</p>
+      <p>Detection is instant. Preventing use of a copied real credential needs a near-realtime session revoke; a 15-minute provider revoke leaves a window.</p>
+    </div>
+
+    <p class="demo-note">This is the simulation: a scripted attacker, many runs. The live-lab harvest below is a different test:
+      a real, unmodified harvester decrypting a planted fake cookie, with the alarm firing (sessions 5/5).</p>
   </div>
 </section>
 
@@ -421,7 +470,7 @@
     <div style="display:grid; gap:7px">
       <a href="https://github.com/3dl-dev/deceptrix">Open-source &middot; Apache-2.0</a>
       <a href="#evidence">Lab evidence</a>
-      <a href="#demo">Run the demo</a>
+      <a href="#demo">See the demo</a>
       <span>Contact: <span style="color:var(--text)">hello@3dl.dev</span></span>
       <span>Apache-2.0 &middot; $0 to try</span>
     </div>
@@ -490,80 +539,6 @@
   s.addEventListener('input',upd); upd();
 })();
 
-/* ---------- the attacker-vs-defender demo ---------- */
-(function(){
-  const alog=document.getElementById('alog'), dlog=document.getElementById('dlog');
-  const run=document.getElementById('run'), reset=document.getElementById('reset'), nofakes=document.getElementById('nofakes');
-  const mT=document.getElementById('m-tried'), mF=document.getElementById('m-fakes'), mR=document.getElementById('m-reals'),
-        mS=document.getElementById('m-status'), mTA=document.getElementById('m-ta');
-  let timers=[], running=false;
-  const now=()=>{const d=new Date();return d.toTimeString().slice(0,8);};
-  function line(el,cls,txt){ const d=document.createElement('div'); d.className='ln '+(cls||'');
-    d.innerHTML='<span class="t">'+now()+'  </span>'+txt; el.appendChild(d); el.scrollTop=el.scrollHeight; }
-  function clear(){ timers.forEach(clearTimeout); timers=[]; alog.innerHTML=''; dlog.innerHTML='';
-    mT.textContent='0'; mF.textContent='0'; mR.textContent='0'; mS.textContent='watching'; mS.style.color=''; mTA.textContent='—'; running=false; run.disabled=false; }
-  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
-
-  function start(){
-    if(running) return; clear(); running=true; run.disabled=true;
-    const off = nofakes.checked;
-    let t=300;
-    line(alog,'', 'landed on <b>FIN-LT-0417</b> as user <b>ana</b>');
-    at(t, ()=>line(dlog,'sys','agent online · 100 fakes planted, 5 real'));
-    at(t+=700, ()=>line(alog,'', off? 'harvesting saved logins&hellip;' : 'harvesting saved logins &amp; cookies&hellip;'));
-    at(t+=800, ()=>line(alog,'', off? 'recovered <b>5</b> credentials' : 'recovered <b>105</b> credentials (HackBrowserData)'));
-    at(t+=500, ()=>line(alog,'', 'trying them in order&hellip;'));
-
-    if(off){
-      // no decoys: the real credentials are all there is — reaches a real system fast
-      let n=0; const reals=['vpn.acme.internal','jira.acme.internal','payroll-db-0417'];
-      const step=()=>{ if(n>=reals.length){ finishLose(); return; }
-        line(alog,'real','→ '+reals[n]+'  <span style="color:var(--good)">LOGIN OK (real)</span>');
-        mR.textContent=String(n+1); mT.textContent=String(n+1); n++; at(650,step); };
-      at(t+=700, step);
-      function finishLose(){
-        at(300, ()=>{ line(dlog,'', 'normal sign-ins · nothing to flag'); });
-        at(900, ()=>{ line(alog,'win','reached a real system · no alarm raised'); mS.textContent='blind'; mS.style.color='#ff7a5c'; running=false; run.disabled=false; });
-      }
-      return;
-    }
-
-    // with decoys: a fake is hit first; alarm + cut
-    const seq=[
-      {h:'mail.acme-portal.net', fake:true},
-      {h:'reports.acme-intra.net', fake:true},
-      {h:'sso.acme-apps.net', fake:true, cookie:true}
-    ];
-    let i=0, fakes=0;
-    const step=()=>{
-      if(i>=seq.length){ return; }
-      const s=seq[i];
-      mT.textContent=String(i+1);
-      if(s.cookie) line(alog,'fake','→ rides saved session for '+s.h);
-      else line(alog,'fake','→ '+s.h+'  attempting login');
-      at(260, ()=>{
-        fakes++; mF.textContent=String(fakes);
-        line(dlog,'crit','⚑ TOUCH · '+ (s.cookie?'fake session ridden':'fake login used') +' · '+s.h);
-        at(120, ()=>{ mTA.textContent='1.6 ms'; line(dlog,'crit','alarm fired in 1.6 ms'); });
-        at(420, ()=>line(dlog,'sys','→ cut FIN-LT-0417 off the network (sub-second)'));
-        at(760, ()=>line(dlog,'sys','→ ending ana\u2019s sessions everywhere'));
-        at(1050, ()=>{
-          line(alog,'win','✖ ACCESS CUT · reached 0 real systems');
-          mS.textContent='intruder cut off'; mS.style.color='var(--good)';
-          running=false; run.disabled=false;
-        });
-      });
-      i++;
-    };
-    at(t+=700, step);
-  }
-  run.addEventListener('click', start);
-  reset.addEventListener('click', clear);
-  nofakes.addEventListener('change', clear);
-  // boot in a readable resting state
-  line(alog,'','ready · press Run attack');
-  line(dlog,'sys','controller watching · 0 touches');
-})();
 </script>
 </body>
 </html>
