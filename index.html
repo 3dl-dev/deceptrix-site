@@ -413,10 +413,12 @@
       <div class="tile"><div class="k">Simulation &middot; false alarms</div><div class="fig good">0</div><div class="cap">in a scripted month of normal work</div></div>
       <div class="tile"><div class="k">Simulation &middot; 1 million fakes</div><div class="fig good">&gt;99.9%</div><div class="cap">of what's left is fake after our strongest filter, which keeps 90% of real machines</div></div>
       <div class="tile"><div class="k">Simulation &middot; 5,000 fakes</div><div class="fig">94.5%</div><div class="cap">fake after the same filter</div></div>
-      <div class="tile"><div class="k">Simulation &middot; 500 fakes</div><div class="fig" style="color:var(--signal)">63.4%</div><div class="cap">fake after the same filter. This is the number we most need to raise</div></div>
+      <div class="tile"><div class="k">Simulation &middot; 500 fakes</div><div class="fig" style="color:var(--signal)">63.4%</div><div class="cap">fake after the same filter. The decoy machines we have built so far do much worse, about 1%: see below</div></div>
       <div class="tile"><div class="k">Simulation &middot; if cut at once</div><div class="fig">0.14%</div><div class="cap">chance of reaching one real file among 1,000 fakes</div></div>
     </div>
-    <p class="caveat">The scale tests used names, dates and versions from 7 machines of ours and 5 invented ones. A company would have
+    <p class="caveat">The scale tests used names, dates and versions from 7 machines of ours and 5 invented ones, and their fakes listed every service of the machine they copied.
+      The decoy machines in the code offer only SSH and a web server. In a later check with fakes like those, on the machines we develop with, only about 1% of what our filter kept
+      at 500 fakes was fake, and 7 to 15% at 5,000. A company would have
       hundreds or thousands of fakes, not a million; the login tests used 100 on one laptop. If a thief has copied a real login, that login keeps
       working until the account is cut off, which can take a provider about 15&nbsp;minutes.</p>
   </div>
