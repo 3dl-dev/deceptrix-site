@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deceptrix</title>
-<meta name="claude:search" content="Marketing and demo page for Deceptrix, an open-source security system that hides a company's real systems among up to a million believable fakes so an AI-assisted attacker trips a trustworthy alarm. Dark security-operations landing page with a side-by-side attack demo (with and without decoys), a scale slider, and lab evidence. Also called a cyber deception / decoy / honeypot-at-scale platform.">
+<meta name="claude:search" content="Page for Deceptrix, open-source software in development that plants believable fake logins and machines around the real ones, so an intruder uses a fake and raises an alarm. Today it is a self-test and a demo on one machine; protecting a real laptop is planned for release 1. Shows what works today and what is planned, a simulated attack with and without fakes, a scale slider, and lab evidence. Also called a cyber deception / decoy / honeypot-at-scale platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -191,7 +191,8 @@
   <div class="wrap">
     <div class="brand"><span class="dot"></span> DECEPTRIX</div>
     <nav>
-      <a href="#how">How it works</a>
+      <a href="#today">What works today</a>
+      <a href="#how">The design</a>
       <a href="#demo">Demo</a>
       <a href="#evidence">Evidence</a>
       <a href="#pricing">Get it</a>
@@ -207,13 +208,15 @@
     <p class="eyebrow">Open-source deception, at scale</p>
     <h1>Hide the real system in a field of a <em>million</em> fakes.</h1>
     <p class="lede">An attacker who gets into your network has one advantage: almost everything they find is real.
-      Deceptrix removes it. It surrounds your real logins, hosts and accounts with so many believable fakes that
-      an intruder trips one first, and that touch is an alarm you can trust.</p>
+      Deceptrix is being built to take it away, with so many believable fake logins and machines around the real
+      ones that an intruder uses a fake early, and gives themselves away.</p>
+    <p class="lede" style="color:var(--text)"><b>You can't protect a network with it yet.</b> Today you can run a self-test and a
+      demo on one machine. The first release that protects a real laptop is being built.</p>
     <div class="cta">
-      <a class="btn primary" href="#demo">Watch an attack fail</a>
+      <a class="btn primary" href="#today">What works today</a>
       <a class="btn" href="#evidence">See the lab evidence</a>
     </div>
-    <p class="tag">Runs on your own hardware &middot; <b>$0 to try</b> &middot; Apache-2.0 &middot; working name</p>
+    <p class="tag">Early code &middot; <b>free, Apache-2.0</b> &middot; runs on your own hardware &middot; working name</p>
   </div>
 </section>
 
@@ -233,8 +236,40 @@
       <div class="row"><span class="k">// Attacker, first hour inside</span><span class="v"></span></div>
       <div class="row"><span class="k">Everything found is</span><span class="v" style="color:var(--signal)">real &amp; useful</span></div>
       <div class="row"><span class="k">Cost of a wrong guess</span><span class="v">~0</span></div>
-      <div class="row"><span class="k">With Deceptrix, what's found is</span><span class="v" style="color:var(--good)">mostly fake</span></div>
-      <div class="row"><span class="k">Cost of a wrong guess</span><span class="v" style="color:#ff9d6b">an alarm + a cut</span></div>
+      <div class="row"><span class="k">The aim: what's found is</span><span class="v" style="color:var(--good)">mostly fake</span></div>
+      <div class="row"><span class="k">The aim: a wrong guess costs</span><span class="v" style="color:#ff9d6b">an alarm + a cut</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY -->
+<section id="today">
+  <div class="wrap">
+    <p class="eyebrow">What works today</p>
+    <h2 style="max-width:24ch">You can test the idea. You can't defend with it yet.</h2>
+    <table class="numbers" style="margin-top:28px">
+      <thead><tr><th>What</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Self-test on one machine: plants invented fakes, uses one, checks the alarm, the recorded cut and the clean-up</td><td class="r-win">Works today</td></tr>
+        <tr><td>Decoy login sites on that same machine: a fake login raises an alarm, a real one doesn't</td><td class="r-win">Works today</td></tr>
+        <tr><td>The side-by-side demo below, a simulation</td><td class="r-win">Works today</td></tr>
+        <tr><td>Counting what a thief would find in a Windows Edge profile, without reading out names or secrets</td><td class="r-win">Works today with Edge closed, if you build the agent from source</td></tr>
+        <tr><td>Installing on a laptop, planting fakes there and removing them</td><td>Planned &middot; release 1</td></tr>
+        <tr><td>Alerts by email, chat, webhook and syslog; a drill that proves your install works</td><td>Planned &middot; release 1</td></tr>
+        <tr><td>Cutting off a laptop or account automatically, by group, with release and expiry</td><td>Planned &middot; release 2</td></tr>
+        <tr><td>Day-to-day running by an AI model on your own hardware</td><td>Planned &middot; release 2</td></tr>
+        <tr><td>Decoy machines on your network, fake domain accounts, links to your security tools</td><td>Planned &middot; release 3</td></tr>
+        <tr><td>Fake portals and subdomains on the outside</td><td>Planned &middot; release 4</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <div><b>To try it now</b> you need Python 3.12 or newer. It needs no administrator rights,
+        and never asks for a real password. The self-test and demo use
+        invented data and touch none of your own logins; the Edge count reads a real profile and reports only numbers.</div>
+      <div><b>Release 1 will need</b> a Linux machine of yours, Windows laptops whose users keep logins in Edge, DNS records and a certificate for the
+        decoy sites, and somewhere to send alerts. Its decoy sites are meant to be reachable from inside your
+        network only, so a fake tried from outside won't raise an alarm. Chrome, Firefox and Mac are not in these releases, and
+        no release has a date yet.</div>
     </div>
   </div>
 </section>
@@ -242,53 +277,50 @@
 <!-- HOW -->
 <section id="how">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 style="max-width:18ch">A fake is a planted record. The moment someone uses one, you know.</h2>
+    <p class="eyebrow">The design &middot; planned, except where the table above says otherwise</p>
+    <h2 style="max-width:18ch">A fake is a planted record. When someone uses one, you find out.</h2>
     <div class="steps" style="margin-top:36px">
       <div class="step"><div class="num"></div><div>
         <h3>Survey, then fit</h3>
-        <p>An agent on each laptop looks at the stores the person actually uses: browser passwords, saved session
-          cookies, Windows Credential Manager. Then it fits fakes to how that person really works. Real logins
-          never leave the machine.</p></div></div>
+        <p>An agent on each laptop will look at how the person uses saved passwords, session cookies and Windows
+          Credential Manager, then fit fakes to that pattern. Real logins stay on the machine.</p></div></div>
       <div class="step"><div class="num"></div><div>
         <h3>Plant fakes that behave like the real thing</h3>
-        <p>Each fake is drawn from fresh randomness on the laptop, sent once to a controller you host, then
-          forgotten. A standard credential thief recovers it exactly as it would a real one. There is no shared
-          secret an attacker could work the fakes out from.</p></div></div>
+        <p>The agent will record each fake with a controller you host, plant it, and keep no list. In the lab,
+          standard password-stealing tools picked up our fakes along with everything else.</p></div></div>
       <div class="step"><div class="num"></div><div>
         <h3>Catch the use, wherever it happens</h3>
-        <p>Detection lives where a fake is <i>used</i>: a company-style sign-in page, or your identity provider. It
-          does not run on the laptop, so a stolen credential alarms even when the thief uses it from another
-          machine.</p></div></div>
+        <p>The alarm is where a fake is <i>used</i>: a decoy sign-in page inside your network. It
+          doesn't depend on the laptop, so a stolen fake raises it from another machine on that network too.</p></div></div>
       <div class="step"><div class="num"></div><div>
         <h3>Alarm, then cut off</h3>
-        <p>A used fake raises one clear alarm in milliseconds, cuts the laptop off the network, and ends the
-          user's sessions. A wrong password on a fake is a gentler warning. New installs only watch and warn. You turn cutoff on per group when you're ready, with a release button,
-          and it expires on its own.</p></div></div>
+        <p>A used fake will raise one alarm. From release 2 it can also cut off the laptop and end the user's
+          sessions. New installs will only warn; you'll turn cutoff on group by group, with a way to release a
+          cut, and each cut will expire on its own.</p></div></div>
     </div>
     <p class="caveat">Public systems such as your main website can't be hidden this way. VPNs, admin portals,
-      staging sites, internal tools, lesser-known APIs and endpoint credentials can.</p>
+      staging sites, internal tools, lesser-known APIs and the logins saved on laptops could be.</p>
   </div>
 </section>
 
 <!-- DEMO -->
 <section id="demo">
   <div class="wrap">
-    <p class="eyebrow">The demo &middot; in-process simulation, 20 runs</p>
-    <h2 style="max-width:24ch">Steal the logins and sign in. With decoys, you don't get far.</h2>
-    <p class="lede" style="margin:14px 0 4px">A scripted harvester takes every saved login off the laptop and tries them, 20 runs,
-      against 100 decoys salted among 5 real logins. No human, no evasion. Here is how each run ends.</p>
+    <p class="eyebrow">The demo &middot; a simulation, 20 runs</p>
+    <h2 style="max-width:24ch">Steal the logins and sign in. With fakes in the way, it goes badly.</h2>
+    <p class="lede" style="margin:14px 0 4px">This runs inside one program: no real laptop, no network. A script takes every saved
+      login and tries them in random order, with and without 100 fakes among 5 real logins. In the simulation a cut takes effect at once.</p>
 
     <div class="arms">
       <div class="arm lose">
-        <div class="k">Today &middot; no decoys</div>
-        <h3>The laptop as it ships now</h3>
+        <div class="k">Without fakes</div>
+        <h3>An ordinary laptop</h3>
         <p class="meaning">The thief steals the saved logins and signs in. Nothing is watching, so the real account falls every time.</p>
         <div class="armfig"><span class="big">20/20</span> runs reached the real file</div>
         <div class="verdict">attacker wins</div>
       </div>
       <div class="arm win">
-        <div class="k">With the decoy pack &middot; stolen password</div>
+        <div class="k">With 100 fakes &middot; stolen password</div>
         <h3>The same attack, 100 fakes in the way</h3>
         <p class="meaning">The first fake tried <span class="alarm">trips the alarm</span> and cuts access. Breach odds are about 1 in 101.</p>
         <div class="armfig"><span class="big">20/20</span> runs caught &middot; 0 reached</div>
@@ -297,19 +329,20 @@
     </div>
 
     <div class="ride">
-      <p class="ridelede">A cleverer thief rides the session that's already signed in, instead of a password. That's the gap version&nbsp;1 closes.</p>
+      <p class="ridelede">A thief can also steal the cookie that keeps someone signed in. Fake cookies help if the thief tries what they stole
+        at random. A thief who knows which session is real, and uses only that, touches no fake.</p>
       <div class="arms">
         <div class="arm lose">
-          <div class="k">Stolen live session &middot; no fake cookies</div>
+          <div class="k">Stolen session &middot; no fake cookies</div>
           <h3>Riding the real session</h3>
           <p class="meaning">Riding the real signed-in session reaches the file and trips nothing.</p>
           <div class="armfig"><span class="big">20/20</span> runs reached the file</div>
           <div class="verdict">attacker wins</div>
         </div>
         <div class="arm win">
-          <div class="k">Stolen live session &middot; fake session cookies (v1)</div>
-          <h3>Riding a planted fake session</h3>
-          <p class="meaning">Riding a fake session cookie <span class="alarm">lights the alarm</span> and cuts the account everywhere.</p>
+          <div class="k">Stolen session &middot; 100 fake cookies</div>
+          <h3>Trying stolen sessions at random</h3>
+          <p class="meaning">Using a fake cookie <span class="alarm">trips the alarm</span> and cuts the account.</p>
           <div class="armfig"><span class="big">19/20</span> runs caught &middot; 95%</div>
           <div class="verdict">cut off</div>
         </div>
@@ -319,27 +352,26 @@
     <table class="numbers">
       <thead><tr><th>Scenario</th><th>Reached a real system</th><th>Caught</th></tr></thead>
       <tbody>
-        <tr><td>No decoys</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
-        <tr><td>Decoy pack &middot; password</td><td class="r-win">0/20</td><td class="r-win">20/20</td></tr>
-        <tr><td>Session ride &middot; undefended</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
-        <tr><td>Session ride &middot; v1</td><td class="r-win">1/20</td><td class="r-win">19/20</td></tr>
+        <tr><td>No fakes &middot; password</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
+        <tr><td>100 fakes &middot; password</td><td class="r-win">0/20</td><td class="r-win">20/20</td></tr>
+        <tr><td>Stolen session &middot; no fake cookies</td><td class="r-lose">20/20</td><td class="r-lose">0/20</td></tr>
+        <tr><td>Stolen session &middot; 100 fake cookies</td><td class="r-win">1/20</td><td class="r-win">19/20</td></tr>
       </tbody>
     </table>
 
     <div class="notes">
-      <div><b>The real employee</b> signs in and opens her file: 0 decoys touched, 0 cuts. The fakes are invisible to the person who belongs here.</div>
-      <div><b>Pull the plug</b> and boot again: the cut on the laptop and the user is still in force. A reboot is not an escape.</div>
+      <div><b>The real employee</b> in the simulation signs in and opens her file: no fakes touched, nothing cut.</div>
+      <div><b>Restart the simulated controller</b> and the cut on the laptop and the user is still in force.</div>
     </div>
 
     <div class="honesty">
       <div class="k">Honest limits</div>
-      <p>Attacker: a scripted harvester that steals the saved logins and tries each one. No human, no evasion.</p>
-      <p>This is an in-process simulation, not a real Microsoft, Google or AWS sign-in, and not a human attacker.</p>
-      <p>Detection is instant. Preventing use of a copied real credential needs a near-realtime session revoke; a 15-minute provider revoke leaves a window.</p>
+      <p>The attacker is a script with no human behind it, and it doesn't try to tell fakes from real logins.</p>
+      <p>No real Microsoft, Google or AWS sign-in is involved.</p>
+      <p>On a real network a cut takes time. A script that tries logins with no pause beats even a 1-second cut: see the evidence below.</p>
     </div>
 
-    <p class="demo-note">This is the simulation: a scripted attacker, many runs. The live-lab harvest below is a different test:
-      a real, unmodified harvester decrypting a planted fake cookie, with the alarm firing (sessions 5/5).</p>
+    <p class="demo-note">Run it yourself: <code>python3 tools/demo/run_demo.py</code>. The lab results below are separate tests.</p>
   </div>
 </section>
 
@@ -367,66 +399,64 @@
 <!-- EVIDENCE -->
 <section id="evidence">
   <div class="wrap">
-    <p class="eyebrow">Evidence &middot; measured in an isolated lab, repeatable</p>
+    <p class="eyebrow">Evidence &middot; our own lab and simulations</p>
     <h2>We don't ask you to take the idea on faith.</h2>
-    <p class="lede" style="margin:14px 0 30px">Deceptrix is built by attacking it with the same unmodified tools criminals use. Every number below is from the lab, with its pass mark written before the run.</p>
+    <p class="lede" style="margin:14px 0 30px">These are our own results, good and bad. The logins and people in them are invented. Each says whether it came from the lab or a simulation. Nobody uses Deceptrix in production.</p>
     <div class="tiles">
-      <div class="tile"><div class="k">Scale &middot; Gate&nbsp;1</div><div class="fig good">99.999%</div><div class="cap">fakes still surviving a filter that keeps 90% of real systems, at 1&nbsp;million fakes</div></div>
-      <div class="tile"><div class="k">Which is used first</div><div class="fig">60/60</div><div class="cap">runs where a fake login was used before any real one</div></div>
-      <div class="tile"><div class="k">Time to alarm</div><div class="fig">~1.6<span style="font-size:16px"> ms</span></div><div class="cap">from a fake being used to the alarm firing</div></div>
-      <div class="tile"><div class="k">False alarms</div><div class="fig good">0</div><div class="cap">across a scripted month of an employee's normal work (K4)</div></div>
-      <div class="tile"><div class="k">Live harvest &middot; Edge</div><div class="fig">105/105</div><div class="cap">planted logins recovered by unmodified HackBrowserData, which read our fakes as native</div></div>
-      <div class="tile"><div class="k">Live harvest &middot; sessions</div><div class="fig">5/5</div><div class="cap">runs where a harvester decrypted our fake session cookie and riding it fired the alarm</div></div>
-      <div class="tile"><div class="k">Live harvest &middot; Credential Mgr</div><div class="fig">5/5</div><div class="cap">runs where unmodified LaZagne took the Windows Credential Manager bait</div></div>
-      <div class="tile"><div class="k">Reach after one cut</div><div class="fig good">0.14%</div><div class="cap">chance of reaching a real system at 1,000 fakes once a cut lands</div></div>
+      <div class="tile"><div class="k">Lab &middot; what's used first</div><div class="fig">60/60</div><div class="cap">runs where our scripted thief, trying stolen logins in order, used a fake before a real one</div></div>
+      <div class="tile"><div class="k">Lab &middot; already signed in</div><div class="fig" style="color:var(--signal)">0/10</div><div class="cap">runs caught when the thief went straight to the account already signed in. It touches no fake</div></div>
+      <div class="tile"><div class="k">Lab &middot; time to alarm</div><div class="fig">~1.6<span style="font-size:16px"> ms</span></div><div class="cap">from a fake being used to the alarm</div></div>
+      <div class="tile"><div class="k">Script with no pause</div><div class="fig" style="color:var(--signal)">0/10</div><div class="cap">runs where a 1-second cut came in time. With 2 seconds between tries, 10/10. Alarm timed in the lab, cut modelled</div></div>
+      <div class="tile"><div class="k">Lab &middot; Edge logins</div><div class="fig">105/105</div><div class="cap">saved logins taken by unmodified HackBrowserData: our 100 fakes and 5 ordinary ones</div></div>
+      <div class="tile"><div class="k">Lab &middot; Edge cookies</div><div class="fig">5/5</div><div class="cap">runs where that tool took our fake cookie and using it raised the alarm. Edge stayed closed: opening it would have deleted that fake, a fault we found later</div></div>
+      <div class="tile"><div class="k">Lab &middot; Credential Manager</div><div class="fig">5/5</div><div class="cap">runs where unmodified LaZagne took our fake</div></div>
+      <div class="tile"><div class="k">Simulation &middot; false alarms</div><div class="fig good">0</div><div class="cap">in a scripted month of normal work</div></div>
+      <div class="tile"><div class="k">Simulation &middot; 1 million fakes</div><div class="fig good">&gt;99.9%</div><div class="cap">of what's left is fake after our strongest filter, which keeps 90% of real machines</div></div>
+      <div class="tile"><div class="k">Simulation &middot; 5,000 fakes</div><div class="fig">94.5%</div><div class="cap">fake after the same filter</div></div>
+      <div class="tile"><div class="k">Simulation &middot; 500 fakes</div><div class="fig" style="color:var(--signal)">63.4%</div><div class="cap">fake after the same filter. This is the number we most need to raise</div></div>
+      <div class="tile"><div class="k">Simulation &middot; if cut at once</div><div class="fig">0.14%</div><div class="cap">chance of reaching one real file among 1,000 fakes</div></div>
     </div>
-    <p class="caveat">Honest limits, stated plainly: the scale gate is lenient at a million. At a believable company
-      size (500&ndash;5,000 fakes), a trained classifier is the filter we're still working to beat. Against a
-      copied real credential we warn in milliseconds but don't yet <i>prevent</i> use until your identity provider's
-      revoke lands (up to ~15&nbsp;minutes). These are lab results on invented data; there are no customers yet.</p>
+    <p class="caveat">The scale tests used names, dates and versions from 7 machines of ours and 5 invented ones. A company would have
+      hundreds or thousands of fakes, not a million; the login tests used 100 on one laptop. If a thief has copied a real login, that login keeps
+      working until the account is cut off, which can take a provider about 15&nbsp;minutes.</p>
   </div>
 </section>
 
 <!-- PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <p class="eyebrow">Open-source &middot; run by your AI</p>
-    <h2 style="max-width:20ch">Free to run. And built to be run by the AI you already operate with.</h2>
-    <p class="lede" style="margin:14px 0 32px">The whole engine is open-source under Apache-2.0: the generator, decoy types, agent, controller,
-      gateway and the test loop. It ships as a skill your AI assistant loads,
-      so there's no console to learn: point it at a machine and it does the survey, fit, plant and cut-off. Works
-      with Claude and with a local model, so nothing has to leave your network.</p>
+    <p class="eyebrow">Get it</p>
+    <h2 style="max-width:20ch">Free, open source, and early.</h2>
+    <p class="lede" style="margin:14px 0 32px">The code is open source under Apache-2.0. You can read it, run the self-test and the demo by hand, or
+      have your AI assistant run the self-test for you. None of this protects a network yet.</p>
     <div class="tiers two">
       <div class="tier">
         <div class="kicker">OPEN SOURCE &middot; APACHE-2.0</div>
-        <h3 style="font-family:var(--serif)">Self-host</h3>
+        <h3 style="font-family:var(--serif)">The source</h3>
         <div class="price">$0</div>
         <ul>
-          <li>World generator, decoy types and gateway</li>
-          <li>The laptop decoy pack: fake logins, cookies, credentials</li>
-          <li>The controller and automatic cut-off</li>
-          <li>The full attack-and-score test loop</li>
-          <li>Your controller, your hardware, your data</li>
+          <li>The generator that makes fake machines and logins</li>
+          <li>The parts of the laptop agent and controller built so far</li>
+          <li>The self-test and the demo, which run on one machine</li>
+          <li>The filters we use to hunt for our own fakes</li>
         </ul>
         <a class="btn" href="https://github.com/3dl-dev/deceptrix" style="margin-top:4px">View the source</a>
       </div>
       <div class="tier feat">
-        <div class="kicker" style="color:var(--signal)">DISTRIBUTION</div>
-        <h3 style="font-family:var(--serif)">Runs as a skill</h3>
-        <div class="price" style="font-size:22px; color:var(--dim)">Claude &middot; local model</div>
+        <div class="kicker" style="color:var(--signal)">RECIPE</div>
+        <h3 style="font-family:var(--serif)">The self-test as a skill</h3>
+        <div class="price" style="font-size:22px; color:var(--dim)">for an AI assistant</div>
         <ul>
-          <li>Installs as a skill your AI operator loads</li>
-          <li>The AI runs survey &rarr; fit &rarr; plant &rarr; cut-off</li>
-          <li>Self-proves on first run: plant a fake, use it, see the alarm and cut-off</li>
-          <li>Serves the decoys on your machine: a fake sign-in trips the alarm, a real one stays silent, in watch (warn) or enforce (cut)</li>
-          <li>Runs against a local model, so no data leaves the network</li>
-          <li>Clean uninstall: leaves the machine as it was</li>
+          <li>Your assistant downloads the code and runs the self-test</li>
+          <li>It plants a fake, uses it, and shows you the alarm and the recorded cut</li>
+          <li>It works on invented data and cuts off no real machine or account</li>
+          <li>You build the skill file from the recipe first</li>
         </ul>
         <a class="btn primary" href="https://github.com/3dl-dev/deceptrix/tree/main/dist" style="margin-top:4px">Get the recipe</a>
       </div>
     </div>
-    <p class="caveat">Hosted alerts and multi-company management may come later, once the deployment model is proven
-      in the open. For now it's yours to run, and if others adopt it, all the better.</p>
+    <p class="caveat">Later releases are meant to be installed and run by an AI assistant, including one on your own hardware. Release 1
+      is planned to come with a plain script too, for people who don't use one.</p>
   </div>
 </section>
 
@@ -436,28 +466,24 @@
     <p class="eyebrow">Questions</p>
     <h2 style="margin-bottom:18px">Straight answers.</h2>
     <details open><summary>How is this different from the honeypots and canaries that exist?</summary>
-      <div class="a">Those plant a few hand-made traps. Deceptrix fits fakes to each person, in numbers that
-        change the odds, cuts off in seconds, and ships with measured results anyone can repeat. It's open-source, built for whole
-        networks, and run by your own AI, not a device you buy per unit.</div></details>
+      <div class="a">Those usually plant a few hand-made traps. Deceptrix is designed to fit fakes to each person and plant
+        many more of them. It is also much earlier: those products protect networks today, and this one doesn't.</div></details>
     <details><summary>Is it safe to run? Could it attack someone?</summary>
-      <div class="a">Decoys run only on networks you control, and Deceptrix never attacks back. It detects, delays, misleads
-        and cuts off access, nothing more. The laptop agent keeps no list and no secret the fakes
-        could be worked out from, and uninstalling leaves every file as if it were never there. During development
-        the attack tools run only in disposable, air-gapped virtual machines.</div></details>
+      <div class="a">The self-test and the demo use invented data on one machine and touch none of your own logins. To
+        remove it, delete the folder. Deceptrix never attacks back, and no attack tools ship with it. When it does plant
+        fakes on laptops, run it only on machines and networks you own or have permission to use. We run attack tools only
+        in disposable virtual machines with no way out.</div></details>
     <details><summary>Won't it annoy employees with false alarms?</summary>
-      <div class="a">Fakes are hidden from staff views, and a scripted month of normal work raised zero false
-        alarms in the lab (K4). New installs watch and warn only until you choose to switch cut-off on.</div></details>
-    <details><summary>Which AI do I need to run it?</summary>
-      <div class="a">It installs as a skill and is built to be operated by an AI assistant: Claude, or a local model you run
-        yourself. A local model keeps every survey and decision inside your network. On first run it proves
-        itself on your machine: it plants a fake, uses it, and shows the alarm and the cut-off. One step further, it stands up
-        the decoys on your own machine and drives sign-ins through them: a fake login trips the alarm, a real one stays silent, in watch mode (warn only) or enforce mode (cut). You can run both by hand too.</div></details>
-    <details><summary>What's the status, honestly?</summary>
-      <div class="a">Early and moving fast. The scale idea passed its gate, the first product, the laptop decoy
-        pack, is feature-built and proven live against unmodified attacker tools in the lab, and a side-by-side
-        demo runs. It's open-source now, and installs as a skill that proves itself on your own machine. There are
-        no paying customers yet. A held-out-attacker gate, a fitting check on a real laptop, a one-command
-        deployment against a live network, and a two-week real-world soak are what's between here and a first release.</div></details>
+      <div class="a">A simulated month of normal work raised none. We haven't tested it on a person's real laptop yet, and
+        that has to pass before we say more.</div></details>
+    <details><summary>Do I need an AI to run it?</summary>
+      <div class="a">No. The self-test and the demo are ordinary commands, listed in the README. If you'd rather have an assistant run
+        the self-test, the recipe builds a skill for it. Running Deceptrix day to day with a model on your own hardware is planned
+        for release 2.</div></details>
+    <details><summary>What's the status?</summary>
+      <div class="a">Early. The parts that plant fakes on a laptop and catch their use have run in our lab, but nothing installs
+        them for you yet. Release 1 will, for one kind of laptop: Windows with Edge. There are no users in production. We still have
+        to test it on a person's real laptop, against an attacker we didn't write, and for two weeks of ordinary use.</div></details>
   </div>
 </section>
 
